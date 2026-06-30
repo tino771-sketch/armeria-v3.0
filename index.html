@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f1923">
+<title>Armeria Personale</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:       #0f1923;
+  --bg2:      #182130;
+  --bg3:      #1e2d3f;
+  --card:     #1a2840;
+  --card2:    #203050;
+  --border:   rgba(255,255,255,.08);
+  --border2:  rgba(255,255,255,.15);
+  --gold:     #c9a84c;
+  --gold-bg:  rgba(201,168,76,.12);
+  --gold-dim: #9a7835;
+  --blue:     #3b82f6;
+  --blue-bg:  rgba(59,130,246,.12);
+  --red:      #ef4444;
+  --red-bg:   rgba(239,68,68,.1);
+  --green:    #22c55e;
+  --green-bg: rgba(34,197,94,.1);
+  --amber:    #f59e0b;
+  --amber-bg: rgba(245,158,11,.1);
+  --txt:      #f0f4f8;
+  --txt2:     #8899aa;
+  --txt3:     #566575;
+  --nav-h:    72px;
+  --hdr-h:    60px;
+  --r:        14px;
+}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overscroll-behavior:none}
+.app{display:flex;flex-direction:column;min-height:100vh;max-width:430px;margin:0 auto}
+
+/* ── HEADER ── */
+.hdr{height:var(--hdr-h);display:flex;align-items:center;padding:0 1.1rem;gap:12px;position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--border)}
+.hdr-logo{width:38px;height:38px;border-radius:10px;background:var(--gold-bg);border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;flex-shrink:0}
+.hdr-title{font-size:16px;font-weight:700;letter-spacing:-.2px;color:var(--txt)}
+.hdr-sub{font-size:11px;color:var(--txt2);margin-top:1px;letter-spacing:.3px;text-transform:uppercase}
+
+/* ── NAV ── */
+.nav{height:var(--nav-h);display:flex;align-items:center;position:sticky;bottom:0;z-index:10;background:var(--bg2);border-top:1px solid var(--border2);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;box-shadow:0 -4px 16px rgba(0,0,0,.25)}
+.nav-scroll{display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:0;padding:0 2px}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nb{flex:0 0 auto;width:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;color:#aebbc9;font-size:7.5px;font-weight:700;cursor:pointer;padding:6px 0;height:80%;border-radius:10px;letter-spacing:0;text-transform:uppercase;transition:color .15s,background .15s;white-space:nowrap;overflow:hidden}
+.nb:active{background:rgba(255,255,255,.06)}
+.nb.active{color:var(--gold);background:var(--gold-bg)}
+.nb i{font-size:19px}
+.nb-fab{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#0f1923;border:none;font-size:23px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 4px var(--gold-bg),0 2px 10px rgba(201,168,76,.4);margin:0 4px}
+.nb-fab:active{background:var(--gold-dim)}
+
+/* ── CONTENT ── */
+.pg{flex:1;padding:1.1rem;overflow-y:auto;display:none;padding-bottom:1.5rem;background-size:cover;background-position:center;background-repeat:no-repeat;position:relative}
+.pg.has-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,35,.55) 0%,rgba(15,25,35,.78) 100%);pointer-events:none;z-index:0}
+.pg.has-bg>*{position:relative;z-index:1}
+.hdr-bg-btn{width:36px;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--txt2);font-size:17px;cursor:pointer;flex-shrink:0}
+.hdr-bg-btn:active{background:var(--card2)}
+.bg-thumb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+.bg-thumb{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--border2);cursor:pointer}
+.bg-thumb img{width:100%;height:100%;object-fit:cover}
+.bg-thumb .bg-del{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;border:none;cursor:pointer}
+.pg.active{display:block}
+.sec{font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.65rem}
+
+/* ── HERO HOME ── */
+.home-hero{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.home-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:var(--gold-bg);pointer-events:none}
+.hero-greeting{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.hero-title{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.hero-sub{font-size:12px;color:var(--txt2);margin-top:4px}
+
+/* ── STAT GRID ── */
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:1rem}
+.stat-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem;position:relative;overflow:hidden;cursor:pointer;transition:background .12s,border-color .12s}
+.stat:active{background:var(--card2);border-color:var(--border2)}
+.stat-icon{font-size:28px;margin-bottom:.4rem;display:block}
+.stat-val{font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1}
+.stat-lbl{font-size:11px;color:var(--txt2);margin-top:4px;font-weight:500}
+.stat-accent{position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 var(--r) var(--r)}
+
+/* ── ALERT STRIP ── */
+.alert{border-radius:10px;padding:.75rem 1rem;margin-bottom:.65rem;display:flex;align-items:flex-start;gap:10px;border:1px solid}
+.alert-r{background:var(--red-bg);border-color:rgba(239,68,68,.3)}
+.alert-a{background:var(--amber-bg);border-color:rgba(245,158,11,.3)}
+.alert i{font-size:18px;margin-top:1px;flex-shrink:0}
+.alert-r i{color:var(--red)}
+.alert-a i{color:var(--amber)}
+.alert-txt{font-size:13px;line-height:1.5;color:var(--txt)}
+
+/* ── CARD ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.15rem;margin-bottom:.75rem}
+.card-row{display:flex;align-items:center;gap:12px}
+.ci{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.cname{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.cmeta{font-size:12px;color:var(--txt2);margin-top:3px}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.b-ok{background:var(--green-bg);color:var(--green)}
+.b-warn{background:var(--amber-bg);color:var(--amber)}
+.b-danger{background:var(--red-bg);color:var(--red)}
+.b-blue{background:var(--blue-bg);color:var(--blue)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;border:1px solid var(--border2);background:var(--bg3);color:var(--txt);font-size:13px;font-weight:600;cursor:pointer;transition:background .1s}
+.btn:active{background:var(--card2)}
+.btn-gold{background:var(--gold);color:#0f1923;border-color:var(--gold)}
+.btn-gold:active{background:var(--gold-dim)}
+.btn-red{background:var(--red-bg);color:var(--red);border-color:rgba(239,68,68,.3)}
+.btn-sm{padding:5px 10px;font-size:12px}
+
+/* ── PROGRESS ── */
+.pbar{height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:8px}
+.pfill{height:100%;border-radius:3px;background:var(--blue);transition:width .3s}
+.pfill.warn{background:var(--amber)}
+.pfill.danger{background:var(--red)}
+
+/* ── FORM ── */
+.field{margin-bottom:.85rem}
+.field label{display:block;font-size:12px;color:var(--txt2);margin-bottom:5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1px solid var(--border2);border-radius:10px;background:var(--bg3);color:var(--txt);font-size:15px;font-family:inherit;outline:none;transition:border-color .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-bg)}
+.field textarea{resize:vertical;min-height:70px}
+.field select option{background:var(--bg2)}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:30;display:none;align-items:flex-end}
+.modal-bg.open{display:flex}
+.modal{background:var(--bg2);border-radius:22px 22px 0 0;border-top:1px solid var(--border2);width:100%;max-height:92vh;overflow-y:auto;padding:1.25rem 1.1rem 2.5rem}
+.modal-handle{width:36px;height:4px;border-radius:2px;background:var(--border2);margin:0 auto 1.25rem}
+.modal-title{font-size:18px;font-weight:800;letter-spacing:-.3px;margin-bottom:1.25rem;color:var(--txt)}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:var(--border);margin:1rem 0}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:3rem 1rem;color:var(--txt3)}
+.empty i{font-size:56px;opacity:.2;display:block;margin-bottom:.75rem}
+.empty p{font-size:14px;line-height:1.6}
+
+/* ── PORTO CARD ── */
+.porto-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:13px;margin-top:.75rem}
+.porto-field .lbl{color:var(--txt2);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.porto-field .val{font-weight:600;margin-top:3px;color:var(--txt)}
+
+/* ── DOC CATS ── */
+.doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:1rem}
+.doc-cat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.15rem 1rem;cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.doc-cat:active{background:var(--card2)}
+.doc-cat i{font-size:32px;display:block;margin-bottom:7px}
+.doc-cat-name{font-size:13px;font-weight:700}
+.doc-cat-count{font-size:11px;color:var(--txt2);margin-top:3px}
+.doc-item{display:flex;align-items:center;gap:12px;padding:.75rem 0;border-bottom:1px solid var(--border)}
+.doc-item:last-child{border-bottom:none}
+.doc-thumb{width:46px;height:46px;border-radius:9px;border:1px solid var(--border);background:var(--bg3);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.doc-thumb img{width:100%;height:100%;object-fit:cover}
+.doc-thumb i{font-size:22px;color:var(--txt3)}
+.doc-info{flex:1;min-width:0}
+.doc-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
+.doc-meta{font-size:11px;color:var(--txt2);margin-top:2px}
+.cam-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.85rem}
+.back-btn{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--gold);cursor:pointer;margin-bottom:1rem;background:none;border:none;padding:0;font-family:inherit;font-weight:600}
+
+/* ── USATO CARD ── */
+.ann-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:.75rem;overflow:hidden}
+.ann-img{width:100%;height:145px;background:var(--bg3);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ann-img img{width:100%;height:100%;object-fit:cover}
+.ann-img i{font-size:44px;color:var(--txt3)}
+.ann-body{padding:.9rem 1rem}
+.ann-title{font-size:14px;font-weight:700;line-height:1.4;margin-bottom:4px;color:var(--txt)}
+.ann-price{font-size:22px;font-weight:800;color:var(--gold);margin-bottom:5px;letter-spacing:-.5px}
+.ann-meta{font-size:11px;color:var(--txt2);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ann-actions{display:flex;gap:8px}
+
+/* ── SPINNER ── */
+.loading-row{display:flex;align-items:center;gap:9px;padding:.6rem 0;font-size:13px;color:var(--txt2)}
+.spinner{width:16px;height:16px;border:2px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── SESSIONI ── */
+.sess-pill{background:var(--blue-bg);color:var(--blue);padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid rgba(59,130,246,.2)}
+
+/* ── FILTRO CHIPS ── */
+.chip-row{display:flex;gap:8px;overflow-x:auto;margin-bottom:1rem;padding-bottom:2px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 14px;border-radius:20px;border:1px solid var(--border2);background:var(--card);color:var(--txt2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;text-transform:capitalize}
+.chip.sel{background:var(--gold);color:#0f1923;border-color:var(--gold)}
+
+/* ── FOTO ARMA ── */
+.arm-photo-icon{width:44px;height:44px;border-radius:11px;object-fit:cover;flex-shrink:0}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:.85rem}
+.photo-thumb{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--border2)}
+.photo-thumb img{width:100%;height:100%;object-fit:cover}
+.photo-thumb .ph-badge{position:absolute;top:4px;left:4px;background:var(--gold);color:#0f1923;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase}
+.photo-thumb .ph-del{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;border:none;cursor:pointer}
+.photo-add{aspect-ratio:1;border-radius:10px;border:1.5px dashed var(--border2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--txt2);font-size:10px;cursor:pointer;background:var(--bg3)}
+.photo-add i{font-size:22px}
+
+/* ── DETTAGLIO ARMA ── */
+.detail-hero{width:100%;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--card);margin-bottom:1rem;border:1px solid var(--border)}
+.detail-hero img{width:100%;height:100%;object-fit:cover}
+.detail-hero-empty{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--txt3)}
+.detail-hero-empty i{font-size:64px;opacity:.3}
+.detail-thumbs{display:flex;gap:8px;margin-bottom:1.1rem;overflow-x:auto;scrollbar-width:none}
+.detail-thumbs::-webkit-scrollbar{display:none}
+.detail-thumbs img{width:60px;height:60px;border-radius:9px;object-fit:cover;flex-shrink:0;border:2px solid transparent;cursor:pointer}
+.detail-thumbs img.sel{border-color:var(--gold)}
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--border)}
+.detail-row:last-child{border-bottom:none}
+.detail-row .lbl{font-size:12px;color:var(--txt2);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.detail-row .val{font-size:14px;font-weight:600;color:var(--txt);text-align:right}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-logo"><i class="ti ti-shield-bolt" aria-hidden="true"></i></div>
+    <div style="flex:1">
+      <div class="hdr-title">Armeria</div>
+      <div class="hdr-sub" id="hdr-sub">Panoramica</div>
+    </div>
+    <button class="hdr-bg-btn" onclick="openBgPicker()" aria-label="Personalizza sfondo"><i class="ti ti-photo" aria-hidden="true"></i></button>
+  </div>
+
+  <!-- HOME -->
+  <div class="pg active" id="page-home">
+    <div class="home-hero">
+      <div class="hero-greeting">Benvenuto</div>
+      <div class="hero-title">La tua armeria<br>sempre con te</div>
+      <div class="hero-sub">Gestisci armi, munizioni, documenti e scadenze</div>
+    </div>
+    <div class="stat-grid stat-grid-3">
+      <div class="stat" onclick="goPageByName('armi')" role="button" tabindex="0">
+        <i class="ti ti-gun stat-icon" style="color:#c9a84c" aria-hidden="true"></i>
+        <div class="stat-val" id="st-armi">0</div>
+        <div class="stat-lbl">Armi registrate</div>
+        <div class="stat-accent" style="background:var(--gold)"></div>
+      </div>
+      <div class="stat" onclick="goPageByName('porto')" role="button" tabindex="0">
+        <i class="ti ti-id stat-icon" style="color:#a855f7" aria-hidden="true"></i>
+        <div class="stat-val" id="st-porto" style="font-size:15px;font-weight:700;letter-spacing:0">—</div>
+        <div class="stat-lbl">Il tuo porto d'armi</div>
+        <div class="stat-accent" style="background:#a855f7"></div>
+      </div>
+      <div class="stat" onclick="goPageByName('munizioni')" role="button" tabindex="0">
+        <i class="ti ti-circles stat-icon" style="color:#3b82f6" aria-hidden="true"></i>
+        <div style="display:flex;gap:10px;align-items:baseline">
+          <div><span id="st-mun-corta" style="font-size:18px;font-weight:800;letter-spacing:-.5px">0/0</span><div style="font-size:9px;color:var(--txt2);font-weight:600;text-transform:uppercase">corta</div></div>
+          <div style="width:1px;height:24px;background:var(--border2)"></div>
+          <div><span id="st-mun-lunga" style="font-size:18px;font-weight:800;letter-spacing:-.5px">0/0</span><div style="font-size:9px;color:var(--txt2);font-weight:600;text-transform:uppercase">lunga</div></div>
+        </div>
+        <div class="stat-lbl">Cartucce in stock / denunciate</div>
+        <div class="stat-accent" style="background:var(--blue)"></div>
+      </div>
+      <div class="stat" onclick="goPageByName('docs')" role="button" tabindex="0">
+        <i class="ti ti-file-text stat-icon" style="color:#8b5cf6" aria-hidden="true"></i>
+        <div class="stat-val" id="st-docs">0</div>
+        <div class="stat-lbl">Documenti</div>
+        <div class="stat-accent" style="background:#8b5cf6"></div>
+      </div>
+      <div class="stat" onclick="goPageByName('usato')" role="button" tabindex="0">
+        <i class="ti ti-tag stat-icon" style="color:#22c55e" aria-hidden="true"></i>
+        <div class="stat-val" id="st-usato">0</div>
+        <div class="stat-lbl">Annunci usato</div>
+        <div class="stat-accent" style="background:var(--green)"></div>
+      </div>
+      <div class="stat" onclick="goPageByName('poligoni')" role="button" tabindex="0">
+        <i class="ti ti-map-pin stat-icon" style="color:#ef4444" aria-hidden="true"></i>
+        <div class="stat-val" id="st-poligoni">0</div>
+        <div class="stat-lbl">I tuoi poligoni</div>
+        <div class="stat-accent" style="background:#ef4444"></div>
+      </div>
+    </div>
+    <div id="home-alerts"></div>
+    <div class="sec">Sessioni recenti</div>
+    <div id="home-recent"></div>
+  </div>
+
+
+  <!-- PORTO -->
+  <div class="pg" id="page-porto">
+    <div class="sec">Porto d'armi</div>
+    <div id="porto-card"></div>
+    <div class="sec" style="margin-top:1.25rem">Scadenze aggiuntive</div>
+    <div id="scadenze-list"></div>
+    <button class="btn btn-gold" id="btn-add-scad" style="width:100%;justify-content:center;margin-top:.5rem"><i class="ti ti-plus"></i> Aggiungi scadenza</button>
+  </div>
+
+  <!-- ARMI -->
+  <div class="pg" id="page-armi">
+    <div class="chip-row" id="armi-filter"></div>
+    <div id="armi-list"></div>
+    <div class="empty" id="armi-empty" style="display:none"><i class="ti ti-gun"></i><p>Nessuna arma registrata.<br>Tocca <strong>+</strong> per aggiungerne una.</p></div>
+  </div>
+
+  <!-- DETTAGLIO ARMA -->
+  <div class="pg" id="page-arma-detail">
+    <button class="back-btn" onclick="goPage('armi',document.querySelector('.nb[onclick*=\'armi\']'))"><i class="ti ti-arrow-left" aria-hidden="true"></i> Tutte le armi</button>
+    <div id="arma-detail-content"></div>
+  </div>
+
+  <!-- MUNIZIONI -->
+  <div class="pg" id="page-munizioni">
+    <div class="sec">Limiti di detenzione (denuncia)</div>
+    <div id="mun-limiti-card"></div>
+    <div class="sec" style="margin-top:1.25rem">Scorta munizioni</div>
+    <div id="mun-list"></div>
+    <div class="empty" id="mun-empty" style="display:none"><i class="ti ti-circles"></i><p>Nessuna munizione registrata.<br>Tocca <strong>+</strong> per aggiungerne.</p></div>
+  </div>
+
+  <!-- SESSIONI -->
+  <div class="pg" id="page-sessioni">
+    <div class="sec">Sessioni di tiro</div>
+    <div id="sess-list"></div>
+    <div class="empty" id="sess-empty" style="display:none"><i class="ti ti-target"></i><p>Nessuna sessione registrata.<br>Tocca <strong>+</strong> per aggiungerne una.</p></div>
+  </div>
+
+  <!-- DETTAGLIO SESSIONE -->
+  <div class="pg" id="page-sessione-detail">
+    <button class="back-btn" onclick="goPage('sessioni',document.querySelector('.nb[onclick*=\'sessioni\']'))"><i class="ti ti-arrow-left" aria-hidden="true"></i> Tutte le sessioni</button>
+    <div id="sessione-detail-content"></div>
+  </div>
+
+  <!-- DOCUMENTI (vista aggregata di sola navigazione) -->
+  <div class="pg" id="page-docs">
+    <div class="sec">Tutte le foto e scansioni</div>
+    <input id="docs-search" placeholder="Cerca per arma, calibro, marca..." style="width:100%;padding:11px 14px;border:1px solid var(--border2);border-radius:10px;background:var(--bg3);color:var(--txt);font-size:15px;margin-bottom:1rem" oninput="renderDocsGallery()">
+    <div id="docs-gallery"></div>
+    <div class="empty" id="docs-empty" style="display:none"><i class="ti ti-photo-off"></i><p>Nessuna foto o scansione trovata.<br>Le immagini caricate su armi, munizioni e altre sezioni appariranno qui automaticamente.</p></div>
+  </div>
+
+  <!-- USATO -->
+  <div class="pg" id="page-usato">
+    <div class="sec">Annunci salvati</div>
+    <div id="usato-list"></div>
+    <div class="empty" id="usato-empty" style="display:none"><i class="ti ti-tag"></i><p>Nessun annuncio salvato.<br>Tocca <strong>+</strong> per aggiungerne uno.</p></div>
+  </div>
+
+  <!-- POLIGONI -->
+  <div class="pg" id="page-poligoni">
+    <div class="sec">I tuoi poligoni</div>
+    <div id="poligoni-list"></div>
+    <div class="empty" id="poligoni-empty" style="display:none"><i class="ti ti-map-pin"></i><p>Nessun poligono salvato.<br>Tocca <strong>+</strong> per aggiungerne uno.</p></div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-scroll">
+      <button class="nb active" onclick="goPage('home',this)"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></button>
+      <button class="nb" onclick="goPage('porto',this)"><i class="ti ti-id" aria-hidden="true"></i><span>Porto</span></button>
+      <button class="nb" onclick="goPage('armi',this)"><i class="ti ti-gun" aria-hidden="true"></i><span>Armi</span></button>
+      <button class="nb" onclick="goPage('munizioni',this)"><i class="ti ti-circles" aria-hidden="true"></i><span>Munizioni</span></button>
+      <button class="nb-fab" id="fab-btn" aria-label="Aggiungi"><i class="ti ti-plus"></i></button>
+      <button class="nb" onclick="goPage('poligoni',this)"><i class="ti ti-map-pin" aria-hidden="true"></i><span>Poligoni</span></button>
+      <button class="nb" onclick="goPage('sessioni',this)"><i class="ti ti-target" aria-hidden="true"></i><span>Sessioni</span></button>
+      <button class="nb" onclick="goPage('docs',this)"><i class="ti ti-file-text" aria-hidden="true"></i><span>Docs</span></button>
+      <button class="nb" onclick="goPage('usato',this)"><i class="ti ti-tag" aria-hidden="true"></i><span>Usato</span></button>
+    </div>
+  </nav>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
+  <div class="modal"><div class="modal-handle"></div><div id="modal-inner"></div></div>
+</div>
+
+<input type="file" id="arma-camera-input" style="display:none" accept="image/*" capture="environment">
+<input type="file" id="arma-file-input" style="display:none" accept="image/*" multiple>
+<input type="file" id="mun-camera-input" style="display:none" accept="image/*" capture="environment">
+<input type="file" id="mun-file-input" style="display:none" accept="image/*,application/pdf">
+<input type="file" id="bg-file-input" style="display:none" accept="image/*">
+
+<script>
+let DB=JSON.parse(localStorage.getItem('armeria_v3')||'{}');
+if(!DB.porto)DB.porto={numero:'',tipo:'uso sportivo',prefettura:'',rilascio:'',scadenza:'',medica:''};
+if(!DB.armi)DB.armi=[];
+if(!DB.munizioni)DB.munizioni=[];
+if(!DB.limitiMun)DB.limitiMun={corta:0,lunga:0,polvere:0};
+if(!DB.sessioni)DB.sessioni=[];
+if(!DB.scadenze)DB.scadenze=[];
+if(!DB.usato)DB.usato=[];
+if(!DB.poligoni)DB.poligoni=[];
+if(!DB.sfondi)DB.sfondi={};
+
+function save(){localStorage.setItem('armeria_v3',JSON.stringify(DB));}
+function fmt(d){if(!d)return'—';const[y,m,g]=d.split('-');return g+'/'+m+'/'+y;}
+function today(){return new Date().toISOString().slice(0,10);}
+function daysLeft(d){if(!d)return 9999;return Math.round((new Date(d)-new Date())/864e5);}
+function badgeDays(d){
+  const n=daysLeft(d);
+  if(n<0)return'<span class="badge b-danger"><i class="ti ti-alert-circle"></i> Scaduto</span>';
+  if(n<60)return`<span class="badge b-warn"><i class="ti ti-clock"></i> ${n} gg</span>`;
+  return`<span class="badge b-ok"><i class="ti ti-check"></i> ${n} gg</span>`;
+}
+function fmtBytes(b){if(!b)return'';if(b<1048576)return Math.round(b/1024)+'KB';return(b/1048576).toFixed(1)+'MB';}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+
+let curPage='home';
+function goPage(p,btn){
+  document.querySelectorAll('.pg').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  if(btn)btn.classList.add('active');
+  curPage=p;
+  const titles={home:'Panoramica',porto:"Porto d'armi",armi:'Le mie armi','arma-detail':'Dettaglio arma',munizioni:'Munizioni',sessioni:'Sessioni di tiro','sessione-detail':'Dettaglio sessione',docs:'Documenti',usato:'Mercato usato',poligoni:'I tuoi poligoni'};
+  document.getElementById('hdr-sub').textContent=titles[p]||'';
+  if(p==='docs')renderDocsGallery();
+  applyPageBg(p);
+  render();
+}
+
+// ── SFONDI PERSONALIZZATI PER PAGINA ───────────────────────────
+function applyPageBg(p){
+  const el=document.getElementById('page-'+p);
+  if(!el)return;
+  const bgKey=p==='arma-detail'?'armi':p; // dettaglio arma condivide lo sfondo con la lista armi
+  const bg=DB.sfondi[bgKey];
+  if(bg){
+    el.style.backgroundImage=`url('${bg}')`;
+    el.classList.add('has-bg');
+  }else{
+    el.style.backgroundImage='';
+    el.classList.remove('has-bg');
+  }
+}
+function applyAllPageBgs(){
+  document.querySelectorAll('.pg').forEach(el=>{
+    const p=el.id.replace('page-','');
+    applyPageBg(p);
+  });
+}
+function openBgPicker(){
+  const p=curPage==='arma-detail'?'armi':curPage; // sfondo condiviso tra lista armi e dettaglio
+  const current=DB.sfondi[p];
+  openModal(`<div class="modal-title">Sfondo pagina</div>
+    <p style="font-size:12px;color:var(--txt2);margin-bottom:1rem">Personalizza lo sfondo solo per questa sezione, caricando una foto dalla tua galleria.</p>
+    ${current?`<div class="bg-thumb" style="width:100%;aspect-ratio:16/9;margin-bottom:1rem" onclick="triggerBgUpload()"><img src="${current}" alt="Sfondo attuale"><button class="bg-del" onclick="event.stopPropagation();removeBg('${p}')"><i class="ti ti-x" aria-hidden="true"></i></button></div>`:''}
+    <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="triggerBgUpload()"><i class="ti ti-upload" aria-hidden="true"></i> ${current?'Cambia immagine':'Carica immagine'}</button>
+    ${current?`<button class="btn btn-red" style="width:100%;justify-content:center;margin-top:8px" onclick="removeBg('${p}')"><i class="ti ti-trash" aria-hidden="true"></i> Rimuovi sfondo</button>`:''}
+  `);
+}
+function triggerBgUpload(){document.getElementById('bg-file-input').click();}
+document.getElementById('bg-file-input').onchange=e=>{
+  const file=e.target.files[0];
+  e.target.value='';
+  if(!file)return;
+  const p=curPage==='arma-detail'?'armi':curPage;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    DB.sfondi[p]=ev.target.result;
+    save();
+    closeModalDirect();
+    applyPageBg(curPage);
+  };
+  reader.readAsDataURL(file);
+};
+function removeBg(p){
+  delete DB.sfondi[p];
+  save();
+  closeModalDirect();
+  applyPageBg(curPage);
+}
+
+// Naviga programmaticamente (es. da tap su card statistiche) trovando il bottone nav corretto
+function goPageByName(p){
+  const btn=document.querySelector(`.nb[onclick*="'${p}'"]`);
+  goPage(p,btn||null);
+  if(btn)btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.getElementById('fab-btn').onclick=()=>{
+  const direct={porto:openEditPorto,armi:openAddArma,munizioni:openAddMun,sessioni:openAddSess,'sessione-detail':()=>openAddSess(curSessioneDetailId),usato:openAddUsato,poligoni:openAddPoligono};
+  if(direct[curPage]){direct[curPage]();return;}
+  openModal(`<div class="modal-title">Aggiungi</div>
+    <button class="btn" style="width:100%;justify-content:flex-start;gap:12px;margin-bottom:8px" onclick="closeModalDirect();openAddArma()"><i class="ti ti-gun" style="color:#c9a84c;font-size:20px"></i> Nuova arma</button>
+    <button class="btn" style="width:100%;justify-content:flex-start;gap:12px;margin-bottom:8px" onclick="closeModalDirect();openAddSess()"><i class="ti ti-target" style="color:#3b82f6;font-size:20px"></i> Sessione di tiro</button>
+    <button class="btn" style="width:100%;justify-content:flex-start;gap:12px;margin-bottom:8px" onclick="closeModalDirect();openAddMun()"><i class="ti ti-circles" style="color:#f59e0b;font-size:20px"></i> Munizioni</button>
+    <button class="btn" style="width:100%;justify-content:flex-start;gap:12px;margin-bottom:8px" onclick="closeModalDirect();openEditPorto()"><i class="ti ti-id" style="color:#a855f7;font-size:20px"></i> Porto d'armi</button>
+    <button class="btn" style="width:100%;justify-content:flex-start;gap:12px;margin-bottom:8px" onclick="closeModalDirect();openAddUsato()"><i class="ti ti-tag" style="color:#22c55e;font-size:20px"></i> Annuncio usato</button>
+    <button class="btn" style="width:100%;justify-content:flex-start;gap:12px" onclick="closeModalDirect();openAddPoligono()"><i class="ti ti-map-pin" style="color:#ef4444;font-size:20px"></i> Poligono</button>`);
+};
+
+function openModal(html){document.getElementById('modal-inner').innerHTML=html;document.getElementById('modal-bg').classList.add('open');}
+function closeModal(e){if(e&&e.target!==document.getElementById('modal-bg'))return;closeModalDirect();}
+function closeModalDirect(){document.getElementById('modal-bg').classList.remove('open');}
+function render(){renderHome();renderPorto();renderArmi();renderMun();renderSess();renderUsato();renderPoligoni();if(curArmaDetailId)renderArmaDetail();if(curSessioneDetailId)renderSessioneDetail();if(curPage==='docs')renderDocsGallery();}
+
+// HOME
+function renderHome(){
+  const stockCorta=DB.munizioni.filter(m=>(m.categoria||'corta')==='corta').reduce((s,m)=>s+parseInt(m.qta||0),0);
+  const stockLunga=DB.munizioni.filter(m=>m.categoria==='lunga').reduce((s,m)=>s+parseInt(m.qta||0),0);
+  const limMun=DB.limitiMun||{corta:0,lunga:0,polvere:0};
+  document.getElementById('st-armi').textContent=DB.armi.length;
+  const elCorta=document.getElementById('st-mun-corta');
+  const elLunga=document.getElementById('st-mun-lunga');
+  elCorta.textContent=`${stockCorta}/${limMun.corta||0}`;
+  elCorta.style.color=(limMun.corta>0&&stockCorta>limMun.corta)?'var(--red)':'var(--txt)';
+  elLunga.textContent=`${stockLunga}/${limMun.lunga||0}`;
+  elLunga.style.color=(limMun.lunga>0&&stockLunga>limMun.lunga)?'var(--red)':'var(--txt)';
+  document.getElementById('st-docs').textContent=collectAllDocs().length;
+  document.getElementById('st-usato').textContent=DB.usato.length;
+  document.getElementById('st-poligoni').textContent=DB.poligoni.length;
+
+  // Card "Il tuo porto d'armi": mostra giorni alla scadenza o stato
+  const portoEl=document.getElementById('st-porto');
+  const pScad=DB.porto.scadenza;
+  if(!pScad){
+    portoEl.innerHTML='Da configurare';
+    portoEl.style.color='var(--txt2)';
+  }else{
+    const n=daysLeft(pScad);
+    if(n<0){portoEl.innerHTML='Scaduto';portoEl.style.color='var(--red)';}
+    else if(n<60){portoEl.innerHTML=n+' giorni';portoEl.style.color='var(--amber)';}
+    else{portoEl.innerHTML='Valido';portoEl.style.color='var(--green)';}
+  }
+
+  const checks=[{label:"Porto d'armi",d:DB.porto.scadenza},{label:'Visita medica',d:DB.porto.medica},...DB.scadenze.map(s=>({label:s.nome,d:s.data}))];
+  let al='';
+  checks.forEach(x=>{
+    const n=daysLeft(x.d);
+    if(x.d&&n<60){
+      const cls=n<0?'alert-r':'alert-a';const ico=n<0?'ti-alert-circle':'ti-clock';
+      al+=`<div class="alert ${cls}"><i class="ti ${ico}" aria-hidden="true"></i><div class="alert-txt"><strong>${esc(x.label)}</strong> — ${n<0?'<strong style="color:#ef4444">SCADUTO</strong>':`scade tra <strong>${n} giorni</strong>`}</div></div>`;
+    }
+  });
+  document.getElementById('home-alerts').innerHTML=al||`<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#22c55e;margin-bottom:1rem;padding:.6rem .9rem;background:rgba(34,197,94,.08);border-radius:10px;border:1px solid rgba(34,197,94,.2)"><i class="ti ti-shield-check" style="font-size:18px" aria-hidden="true"></i> Nessuna scadenza imminente</div>`;
+  const recent=DB.sessioni.slice().sort((a,b)=>b.data.localeCompare(a.data)).slice(0,3);
+  document.getElementById('home-recent').innerHTML=recent.length
+    ?recent.map(s=>{const righe=sessRighe(s);const nomi=righe.map(r=>{const a=DB.armi.find(x=>x.id===r.arma_id);return a?esc(a.nome):'—';});return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="cname">${esc(s.luogo)||'Sessione'}</div><div class="cmeta">${fmt(s.data)} · ${nomi.length>1?nomi.length+' armi':nomi[0]||'—'}</div></div><span class="sess-pill">${sessTotColpi(s)} colpi</span></div></div>`;}).join('')
+    :'<p style="font-size:13px;color:var(--txt2)">Nessuna sessione ancora.</p>';
+}
+
+// PORTO
+function renderPorto(){
+  const p=DB.porto;
+  document.getElementById('porto-card').innerHTML=`<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div style="font-size:18px;font-weight:800;letter-spacing:-.3px;color:var(--gold)">${esc(p.numero)||'— numero non inserito —'}</div>
+        <div class="cmeta" style="margin-top:4px">${esc(p.tipo)} · ${esc(p.prefettura)}</div>
+      </div>
+      <button class="btn btn-sm" onclick="openEditPorto()"><i class="ti ti-edit" aria-hidden="true"></i></button>
+    </div>
+    <div class="div"></div>
+    <div class="porto-grid">
+      <div class="porto-field"><div class="lbl">Rilascio</div><div class="val">${fmt(p.rilascio)}</div></div>
+      <div class="porto-field"><div class="lbl">Scadenza porto</div><div class="val">${badgeDays(p.scadenza)} <span style="font-size:11px;color:var(--txt2)">${fmt(p.scadenza)}</span></div></div>
+      <div class="porto-field" style="margin-top:.5rem"><div class="lbl">Visita medica</div><div class="val">${badgeDays(p.medica)} <span style="font-size:11px;color:var(--txt2)">${fmt(p.medica)}</span></div></div>
+    </div>
+  </div>`;
+  document.getElementById('scadenze-list').innerHTML=DB.scadenze.length
+    ?DB.scadenze.map(s=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="cname" style="font-size:14px">${esc(s.nome)}</div><div class="cmeta">${fmt(s.data)}</div></div><div style="display:flex;align-items:center;gap:8px">${badgeDays(s.data)}<button class="btn btn-sm btn-red" onclick="delScad('${s.id}')"><i class="ti ti-trash" aria-hidden="true"></i></button></div></div></div>`).join('')
+    :'<p style="font-size:13px;color:var(--txt2);margin-bottom:.75rem">Nessuna scadenza aggiuntiva.</p>';
+}
+function openEditPorto(){
+  const p=DB.porto;
+  openModal(`<div class="modal-title">Porto d'armi</div>
+    <div class="field"><label>Numero porto</label><input id="f-num" value="${esc(p.numero)}"></div>
+    <div class="field"><label>Tipo</label><select id="f-tipo"><option ${p.tipo==='uso sportivo'?'selected':''}>uso sportivo</option><option ${p.tipo==='caccia'?'selected':''}>caccia</option><option ${p.tipo==='difesa personale'?'selected':''}>difesa personale</option><option ${p.tipo==='guardia giurata'?'selected':''}>guardia giurata</option></select></div>
+    <div class="field"><label>Prefettura / Questura</label><input id="f-pref" value="${esc(p.prefettura)}"></div>
+    <div class="field"><label>Data rilascio</label><input type="date" id="f-ril" value="${p.rilascio||''}"></div>
+    <div class="field"><label>Scadenza porto</label><input type="date" id="f-scad" value="${p.scadenza||''}"></div>
+    <div class="field"><label>Scadenza visita medica</label><input type="date" id="f-med" value="${p.medica||''}"></div>
+    <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="savePorto()">Salva</button>`);
+}
+function savePorto(){
+  DB.porto={numero:document.getElementById('f-num').value,tipo:document.getElementById('f-tipo').value,prefettura:document.getElementById('f-pref').value,rilascio:document.getElementById('f-ril').value,scadenza:document.getElementById('f-scad').value,medica:document.getElementById('f-med').value};
+  save();closeModalDirect();render();
+}
+document.getElementById('btn-add-scad').onclick=()=>openModal(`<div class="modal-title">Nuova scadenza</div>
+  <div class="field"><label>Descrizione</label><input id="f-snome" placeholder="es. Revisione pistola"></div>
+  <div class="field"><label>Data</label><input type="date" id="f-sdata"></div>
+  <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="saveScad()">Aggiungi</button>`);
+function saveScad(){const n=document.getElementById('f-snome').value.trim();if(!n)return;DB.scadenze.push({id:Date.now().toString(),nome:n,data:document.getElementById('f-sdata').value});save();closeModalDirect();render();}
+function delScad(id){DB.scadenze=DB.scadenze.filter(s=>s.id!==id);save();render();}
+
+// ARMI
+const ARM_COLORS=[
+  {bg:'rgba(201,168,76,.15)',tc:'#c9a84c'},
+  {bg:'rgba(34,197,94,.12)',tc:'#22c55e'},
+  {bg:'rgba(59,130,246,.12)',tc:'#3b82f6'},
+  {bg:'rgba(168,85,247,.12)',tc:'#a855f7'},
+  {bg:'rgba(239,68,68,.1)',tc:'#ef4444'},
+];
+let armiFiltro='tutte';
+
+function renderArmi(){
+  const el=document.getElementById('armi-list'),em=document.getElementById('armi-empty');
+
+  // Chips filtro per tipo (raggruppa armi per campo "tipo", libero/editabile)
+  const tipiUnici=[...new Set(DB.armi.map(a=>(a.tipo||'altro').trim().toLowerCase()).filter(Boolean))];
+  const filterEl=document.getElementById('armi-filter');
+  if(!DB.armi.length){
+    filterEl.innerHTML='';
+  }else{
+    filterEl.innerHTML=`<button class="chip ${armiFiltro==='tutte'?'sel':''}" onclick="setArmiFiltro('tutte')">Tutte (${DB.armi.length})</button>`+
+      tipiUnici.map(t=>{
+        const count=DB.armi.filter(a=>(a.tipo||'altro').trim().toLowerCase()===t).length;
+        return`<button class="chip ${armiFiltro===t?'sel':''}" onclick="setArmiFiltro('${esc(t)}')">${esc(t)} (${count})</button>`;
+      }).join('');
+  }
+
+  const list=armiFiltro==='tutte'?DB.armi:DB.armi.filter(a=>(a.tipo||'altro').trim().toLowerCase()===armiFiltro);
+
+  if(!DB.armi.length){el.innerHTML='';em.style.display='block';return;}
+  if(!list.length){el.innerHTML='<p style="font-size:13px;color:var(--txt2);padding:1rem 0">Nessuna arma in questa categoria.</p>';em.style.display='none';return;}
+  em.style.display='none';
+
+  el.innerHTML=list.map((a)=>{
+    const i=DB.armi.findIndex(x=>x.id===a.id);
+    const c=ARM_COLORS[i%5];
+    const mun=DB.munizioni.find(m=>m.calibro===a.calibro);
+    const stock=mun?parseInt(mun.qta||0):0;
+    const tot=DB.sessioni.reduce((t,s)=>t+sessRighe(s).filter(r=>r.arma_id===a.id).reduce((tt,r)=>tt+parseInt(r.colpi||0),0),0);
+    const fotoIcon=(a.foto&&a.foto.length)?`<img src="${a.foto[0]}" class="arm-photo-icon" alt="${esc(a.nome)}">`:`<div class="ci" style="background:${c.bg}"><i class="ti ti-gun" style="color:${c.tc}" aria-hidden="true"></i></div>`;
+    return`<div class="card">
+      <div class="card-row" style="cursor:pointer" onclick="openArmaDetail('${a.id}')">
+        ${fotoIcon}
+        <div style="flex:1;min-width:0">
+          <div class="cname">${esc(a.nome)}</div>
+          <div class="cmeta">${esc(a.marca)} · Cal. ${esc(a.calibro)}${a.anno?' · '+esc(a.anno):''}</div>
+        </div>
+        <button class="btn btn-sm" onclick="event.stopPropagation();openAddArma('${a.id}')"><i class="ti ti-edit" aria-hidden="true"></i></button>
+      </div>
+      <div style="display:flex;gap:1rem;margin-top:.75rem">
+        <span class="badge b-blue"><i class="ti ti-circles" aria-hidden="true"></i> Stock ${stock}</span>
+        <span class="badge" style="background:rgba(201,168,76,.12);color:var(--gold)"><i class="ti ti-target" aria-hidden="true"></i> ${tot} sparati</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+function setArmiFiltro(t){armiFiltro=t;renderArmi();}
+
+// ── DETTAGLIO ARMA (pagina cliccando sulla card) ──────────────
+let curArmaDetailId=null, curArmaDetailPhoto=0;
+function openArmaDetail(id){
+  curArmaDetailId=id;curArmaDetailPhoto=0;
+  goPage('arma-detail',null);
+  renderArmaDetail();
+}
+function renderArmaDetail(){
+  const a=DB.armi.find(x=>x.id===curArmaDetailId);
+  if(!a){goPage('armi',document.querySelector(`.nb[onclick*="'armi'"]`));return;}
+  const foto=a.foto||[];
+  const mun=DB.munizioni.find(m=>m.calibro===a.calibro);
+  const stock=mun?parseInt(mun.qta||0):0;
+  const sessArma=DB.sessioni.filter(s=>sessRighe(s).some(r=>r.arma_id===a.id)).sort((x,y)=>y.data.localeCompare(x.data));
+  const tot=sessArma.reduce((t,s)=>t+sessRighe(s).filter(r=>r.arma_id===a.id).reduce((tt,r)=>tt+parseInt(r.colpi||0),0),0);
+  const hero=foto.length?`<img src="${foto[curArmaDetailPhoto]}" alt="${esc(a.nome)}">`:`<div class="detail-hero-empty"><i class="ti ti-gun" aria-hidden="true"></i></div>`;
+  document.getElementById('arma-detail-content').innerHTML=`
+    <div class="detail-hero">${hero}</div>
+    ${foto.length>1?`<div class="detail-thumbs">${foto.map((f,idx)=>`<img src="${f}" class="${idx===curArmaDetailPhoto?'sel':''}" onclick="curArmaDetailPhoto=${idx};renderArmaDetail()" alt="foto ${idx+1}">`).join('')}</div>`:''}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem">
+      <div style="font-size:21px;font-weight:800;letter-spacing:-.4px">${esc(a.nome)}</div>
+      <button class="btn btn-sm" onclick="openAddArma('${a.id}')"><i class="ti ti-edit" aria-hidden="true"></i> Modifica</button>
+    </div>
+    ${a.tipo?`<span class="badge" style="background:var(--card2);color:var(--txt2);text-transform:capitalize;margin-bottom:.85rem;display:inline-block">${esc(a.tipo)}</span>`:''}
+    <div class="stat-grid" style="margin-bottom:1rem">
+      <div class="stat" style="cursor:default">
+        <i class="ti ti-target stat-icon" style="color:#c9a84c" aria-hidden="true"></i>
+        <div class="stat-val">${tot}</div>
+        <div class="stat-lbl">Colpi sparati totali</div>
+        <div class="stat-accent" style="background:var(--gold)"></div>
+      </div>
+      <div class="stat" style="cursor:default">
+        <i class="ti ti-circles stat-icon" style="color:#3b82f6" aria-hidden="true"></i>
+        <div class="stat-val">${stock}</div>
+        <div class="stat-lbl">Stock cal. ${esc(a.calibro)||'—'}</div>
+        <div class="stat-accent" style="background:var(--blue)"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="detail-row"><span class="lbl">Marca</span><span class="val">${esc(a.marca)||'—'}</span></div>
+      <div class="detail-row"><span class="lbl">Modello</span><span class="val">${esc(a.modello)||'—'}</span></div>
+      <div class="detail-row"><span class="lbl">Calibro</span><span class="val">${esc(a.calibro)||'—'}</span></div>
+      <div class="detail-row"><span class="lbl">Matricola</span><span class="val">${esc(a.matricola)||'—'}</span></div>
+      <div class="detail-row"><span class="lbl">Anno</span><span class="val">${esc(a.anno)||'—'}</span></div>
+      <div class="detail-row"><span class="lbl">Data acquisto</span><span class="val">${fmt(a.acquisto)}</span></div>
+    </div>
+    <div class="sec" style="margin-top:1.25rem">Sessioni con quest'arma (${sessArma.length})</div>
+    ${sessArma.length?sessArma.map(s=>{const colpiQuestArma=sessRighe(s).filter(r=>r.arma_id===a.id).reduce((tt,r)=>tt+parseInt(r.colpi||0),0);return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="cname" style="font-size:14px">${esc(s.luogo)||'Sessione'}</div><div class="cmeta">${fmt(s.data)}</div></div><span class="sess-pill">${colpiQuestArma} colpi</span></div></div>`;}).join(''):'<p style="font-size:13px;color:var(--txt2)">Nessuna sessione registrata con quest\'arma.</p>'}
+    ${a.note?`<div class="sec" style="margin-top:1.25rem">Note</div><div class="card"><div style="font-size:14px;color:var(--txt);line-height:1.6">${esc(a.note)}</div></div>`:''}
+  `;
+}
+
+// ── FORM AGGIUNTA/MODIFICA ARMA ───────────────────────────────
+let armaPhotoBuffer=[];
+function openAddArma(id){
+  const a=id?DB.armi.find(x=>x.id===id):{};const edit=!!id;
+  armaPhotoBuffer=(a.foto||[]).slice();
+  openModal(`<div class="modal-title">${edit?'Modifica arma':'Nuova arma'}</div>
+    <div class="field"><label>Foto (la prima sarà l'icona)</label>
+      <div class="photo-grid" id="arma-photo-grid"></div>
+    </div>
+    <div class="field"><label>Nome / soprannome</label><input id="f-anome" value="${esc(a.nome||'')}" placeholder="es. Beretta PX4"></div>
+    <div class="field"><label>Marca</label><input id="f-amarca" value="${esc(a.marca||'')}"></div>
+    <div class="field"><label>Modello</label><input id="f-amod" value="${esc(a.modello||'')}"></div>
+    <div class="field"><label>Calibro</label><input id="f-acal" value="${esc(a.calibro||'')}" placeholder="es. 9x21"></div>
+    <div class="field"><label>Matricola</label><input id="f-amat" value="${esc(a.matricola||'')}"></div>
+    <div class="field"><label>Tipo (categoria libera)</label><input id="f-atipo" list="tipi-list" value="${esc(a.tipo||'')}" placeholder="es. pistola, carabina, fucile..."></div>
+    <datalist id="tipi-list">
+      ${[...new Set(DB.armi.map(x=>x.tipo).filter(Boolean))].map(t=>`<option value="${esc(t)}">`).join('')}
+      <option value="pistola"><option value="revolver"><option value="fucile"><option value="carabina">
+    </datalist>
+    <div class="field"><label>Anno</label><input type="number" id="f-aanno" value="${a.anno||''}" placeholder="es. 2022" min="1800" max="2099"></div>
+    <div class="field"><label>Data acquisto</label><input type="date" id="f-aacq" value="${a.acquisto||''}"></div>
+    <div class="field"><label>Note</label><textarea id="f-anote">${esc(a.note||'')}</textarea></div>
+    <div style="display:flex;gap:8px;margin-top:.5rem">
+      ${edit?`<button class="btn btn-red" onclick="delArma('${id}')"><i class="ti ti-trash"></i></button>`:''}
+      <button class="btn btn-gold" style="flex:1;justify-content:center" onclick="saveArma(${edit?`'${id}'`:'null'})">Salva</button>
+    </div>`);
+  renderArmaPhotoGrid();
+}
+function renderArmaPhotoGrid(){
+  const grid=document.getElementById('arma-photo-grid');
+  if(!grid)return;
+  grid.innerHTML=armaPhotoBuffer.map((f,idx)=>`
+    <div class="photo-thumb">
+      <img src="${f}" alt="foto ${idx+1}">
+      ${idx===0?'<span class="ph-badge">Icona</span>':''}
+      <button class="ph-del" onclick="removeArmaPhoto(${idx})" type="button"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>`).join('')+
+    `<div class="photo-add" onclick="triggerArmaCamera()"><i class="ti ti-camera" aria-hidden="true"></i>Scatta</div>
+     <div class="photo-add" onclick="triggerArmaFile()"><i class="ti ti-upload" aria-hidden="true"></i>Carica</div>`;
+}
+function removeArmaPhoto(idx){armaPhotoBuffer.splice(idx,1);renderArmaPhotoGrid();}
+function triggerArmaCamera(){document.getElementById('arma-camera-input').click();}
+function triggerArmaFile(){document.getElementById('arma-file-input').click();}
+function handleArmaPhotos(files){
+  if(!files||!files.length)return;
+  let pending=files.length;
+  Array.from(files).forEach(file=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      armaPhotoBuffer.push(e.target.result);
+      pending--;
+      if(pending===0)renderArmaPhotoGrid();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+document.getElementById('arma-camera-input').onchange=e=>{handleArmaPhotos(e.target.files);e.target.value='';};
+document.getElementById('arma-file-input').onchange=e=>{handleArmaPhotos(e.target.files);e.target.value='';};
+document.getElementById('mun-camera-input').onchange=e=>{handleMunRicevuta(e.target.files[0]);e.target.value='';};
+document.getElementById('mun-file-input').onchange=e=>{handleMunRicevuta(e.target.files[0]);e.target.value='';};
+
+function saveArma(id){
+  const obj={
+    id:id||Date.now().toString(),
+    nome:document.getElementById('f-anome').value.trim(),
+    marca:document.getElementById('f-amarca').value,
+    modello:document.getElementById('f-amod').value,
+    calibro:document.getElementById('f-acal').value,
+    matricola:document.getElementById('f-amat').value,
+    tipo:document.getElementById('f-atipo').value.trim(),
+    anno:document.getElementById('f-aanno').value,
+    acquisto:document.getElementById('f-aacq').value,
+    note:document.getElementById('f-anote').value,
+    foto:armaPhotoBuffer.slice()
+  };
+  if(!obj.nome)return;
+  if(id){const i=DB.armi.findIndex(a=>a.id===id);if(i>-1)DB.armi[i]=obj;}else DB.armi.push(obj);
+  armaPhotoBuffer=[];
+  save();closeModalDirect();render();
+}
+function delArma(id){if(!confirm('Eliminare questa arma?'))return;DB.armi=DB.armi.filter(a=>a.id!==id);save();closeModalDirect();goPage('armi',document.querySelector(`.nb[onclick*="'armi'"]`));}
+
+// MUNIZIONI
+// ── LIMITI DI DETENZIONE MUNIZIONI E POLVERE (per denuncia, Art. 97 Reg. TULPS) ──
+const TETTO_MAX_CORTA=200;
+const TETTO_MAX_LUNGA=1500;
+const TETTO_MAX_POLVERE=5; // kg, Art. 97 Reg. TULPS — ricarica domestica
+
+if(!DB.acquistiPolvere)DB.acquistiPolvere=[];
+
+function renderMunLimiti(){
+  const el=document.getElementById('mun-limiti-card');
+  if(!el)return;
+  const lim=DB.limitiMun||{corta:0,lunga:0,polvere:0};
+  const stockCorta=DB.munizioni.filter(m=>(m.categoria||'corta')==='corta').reduce((s,m)=>s+parseInt(m.qta||0),0);
+  const stockLunga=DB.munizioni.filter(m=>m.categoria==='lunga').reduce((s,m)=>s+parseInt(m.qta||0),0);
+  const stockPolvere=DB.acquistiPolvere.reduce((s,p)=>s+parseFloat(p.kg||0),0);
+  const margCorta=Math.max(0,(lim.corta||0)-stockCorta);
+  const margLunga=Math.max(0,(lim.lunga||0)-stockLunga);
+  const margPolvere=Math.max(0,(lim.polvere||0)-stockPolvere);
+  const overCorta=stockCorta>(lim.corta||0);
+  const overLunga=stockLunga>(lim.lunga||0);
+  const overPolvere=stockPolvere>(lim.polvere||0);
+
+  el.innerHTML=`<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+      <div style="font-size:12px;color:var(--txt2)">Dichiarato in denuncia di detenzione (Art. 97 Reg. TULPS)</div>
+      <button class="btn btn-sm" onclick="openEditLimiti()"><i class="ti ti-edit" aria-hidden="true"></i></button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <div style="background:var(--bg3);border-radius:10px;padding:.85rem">
+        <div style="font-size:11px;color:var(--txt2);font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px"><i class="ti ti-gun" aria-hidden="true"></i> Arma corta</div>
+        <div style="font-size:13px;color:var(--txt2)">Limite: <strong style="color:var(--txt)">${lim.corta||0}</strong> / max ${TETTO_MAX_CORTA}</div>
+        <div style="font-size:13px;color:var(--txt2);margin-top:2px">In possesso: <strong style="color:var(--txt)">${stockCorta}</strong></div>
+        <div class="pbar"><div class="pfill ${overCorta?'danger':(margCorta<20?'warn':'')}" style="width:${Math.min(100,Math.round(stockCorta/(lim.corta||1)*100))}%"></div></div>
+        <div style="margin-top:8px;font-size:13px">${overCorta?`<span class="badge b-danger">Limite superato!</span>`:`<span class="badge b-ok">Ancora <strong>${margCorta}</strong></span>`}</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:10px;padding:.85rem">
+        <div style="font-size:11px;color:var(--txt2);font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px"><i class="ti ti-target" aria-hidden="true"></i> Arma lunga</div>
+        <div style="font-size:13px;color:var(--txt2)">Limite: <strong style="color:var(--txt)">${lim.lunga||0}</strong> / max ${TETTO_MAX_LUNGA}</div>
+        <div style="font-size:13px;color:var(--txt2);margin-top:2px">In possesso: <strong style="color:var(--txt)">${stockLunga}</strong></div>
+        <div class="pbar"><div class="pfill ${overLunga?'danger':(margLunga<50?'warn':'')}" style="width:${Math.min(100,Math.round(stockLunga/(lim.lunga||1)*100))}%"></div></div>
+        <div style="margin-top:8px;font-size:13px">${overLunga?`<span class="badge b-danger">Limite superato!</span>`:`<span class="badge b-ok">Ancora <strong>${margLunga}</strong></span>`}</div>
+      </div>
+    </div>
+    <div style="background:var(--bg3);border-radius:10px;padding:.85rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-size:11px;color:var(--txt2);font-weight:600;text-transform:uppercase;letter-spacing:.3px"><i class="ti ti-flask" aria-hidden="true"></i> Polvere da sparo (ricarica domestica)</div>
+        <button class="btn btn-sm" onclick="openAddPolvere()"><i class="ti ti-plus" aria-hidden="true"></i></button>
+      </div>
+      <div style="font-size:13px;color:var(--txt2)">Limite: <strong style="color:var(--txt)">${(lim.polvere||0).toFixed(2)} kg</strong> / max ${TETTO_MAX_POLVERE} kg</div>
+      <div style="font-size:13px;color:var(--txt2);margin-top:2px">In possesso: <strong style="color:var(--txt)">${stockPolvere.toFixed(2)} kg</strong></div>
+      <div class="pbar"><div class="pfill ${overPolvere?'danger':(margPolvere<0.5?'warn':'')}" style="width:${Math.min(100,Math.round(stockPolvere/(lim.polvere||1)*100))}%"></div></div>
+      <div style="margin-top:8px;font-size:13px">${overPolvere?`<span class="badge b-danger">Limite superato!</span>`:`<span class="badge b-ok">Ancora <strong>${margPolvere.toFixed(2)} kg</strong></span>`}</div>
+      <p style="font-size:10px;color:var(--txt3);margin-top:8px;line-height:1.4">Nota: nel computo dei 5 kg rientra anche la polvere contenuta nelle cartucce già caricate in tuo possesso (Art. 97 Reg. TULPS).</p>
+    </div>
+    ${DB.acquistiPolvere.length?`<div style="margin-top:10px"><div class="sec" style="margin-bottom:.5rem">Storico acquisti polvere</div>${DB.acquistiPolvere.slice().sort((a,b)=>b.data.localeCompare(a.data)).map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:13px"><div><strong>${esc(p.kg)} kg</strong> <span style="color:var(--txt2)">${esc(p.marca)||''}</span><div class="cmeta">${fmt(p.data)}${p.armeria?' · '+esc(p.armeria):''}</div></div><button class="btn btn-sm btn-red" onclick="delAcquistoPolvere('${p.id}')"><i class="ti ti-trash" aria-hidden="true"></i></button></div>`).join('')}</div>`:''}
+  </div>`;
+}
+
+function openEditLimiti(){
+  const lim=DB.limitiMun||{corta:0,lunga:0,polvere:0};
+  openModal(`<div class="modal-title">Limiti di detenzione</div>
+    <p style="font-size:12px;color:var(--txt2);margin-bottom:1rem">Inserisci le quantità dichiarate nella tua denuncia di detenzione (Art. 97 Reg. TULPS). Il sistema non permette di superare i tetti di legge: ${TETTO_MAX_CORTA} cartucce per armi corte, ${TETTO_MAX_LUNGA} per armi lunghe, ${TETTO_MAX_POLVERE} kg di polvere da sparo.</p>
+    <div class="field"><label>Munizioni arma corta (max ${TETTO_MAX_CORTA})</label><input type="number" id="f-limcorta" value="${lim.corta||0}" min="0" max="${TETTO_MAX_CORTA}"></div>
+    <div class="field"><label>Munizioni arma lunga (max ${TETTO_MAX_LUNGA})</label><input type="number" id="f-limlunga" value="${lim.lunga||0}" min="0" max="${TETTO_MAX_LUNGA}"></div>
+    <div class="field"><label>Polvere da sparo, kg (max ${TETTO_MAX_POLVERE})</label><input type="number" step="0.1" id="f-limpolvere" value="${lim.polvere||0}" min="0" max="${TETTO_MAX_POLVERE}"></div>
+    <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="saveLimiti()">Salva</button>`);
+}
+function saveLimiti(){
+  let corta=parseInt(document.getElementById('f-limcorta').value)||0;
+  let lunga=parseInt(document.getElementById('f-limlunga').value)||0;
+  let polvere=parseFloat(document.getElementById('f-limpolvere').value)||0;
+  corta=Math.min(Math.max(0,corta),TETTO_MAX_CORTA);
+  lunga=Math.min(Math.max(0,lunga),TETTO_MAX_LUNGA);
+  polvere=Math.min(Math.max(0,polvere),TETTO_MAX_POLVERE);
+  DB.limitiMun={corta,lunga,polvere};
+  save();closeModalDirect();render();
+}
+
+// ── REGISTRO ACQUISTI POLVERE DA SPARO ─────────────────────────
+function openAddPolvere(){
+  openModal(`<div class="modal-title">Acquisto polvere da sparo</div>
+    <div class="field"><label>Quantità (kg)</label><input type="number" step="0.01" id="f-pkg" value="0.5" min="0.01"></div>
+    <div class="field"><label>Marca / tipo</label><input id="f-pmarca" placeholder="es. Vihtavuori N320"></div>
+    <div class="field"><label>Data acquisto</label><input type="date" id="f-pdata" value="${today()}"></div>
+    <div class="field"><label>Armeria di acquisto</label><input id="f-parmeria" placeholder="es. Armeria Rossi"></div>
+    <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="savePolvere()">Registra acquisto</button>`);
+}
+function savePolvere(){
+  const kg=parseFloat(document.getElementById('f-pkg').value)||0;
+  if(kg<=0)return;
+  const lim=DB.limitiMun||{corta:0,lunga:0,polvere:0};
+  const stockAttuale=DB.acquistiPolvere.reduce((s,p)=>s+parseFloat(p.kg||0),0);
+  if(lim.polvere>0&&(stockAttuale+kg)>lim.polvere){
+    if(!confirm(`Attenzione: con questo acquisto supereresti il limite dichiarato in denuncia per la polvere da sparo (${(stockAttuale+kg).toFixed(2)}/${lim.polvere} kg).\n\nRegistrare comunque?`))return;
+  }
+  DB.acquistiPolvere.push({id:Date.now().toString(),kg,marca:document.getElementById('f-pmarca').value,data:document.getElementById('f-pdata').value,armeria:document.getElementById('f-parmeria').value});
+  save();closeModalDirect();render();
+}
+function delAcquistoPolvere(id){if(!confirm('Eliminare questo acquisto?'))return;DB.acquistiPolvere=DB.acquistiPolvere.filter(p=>p.id!==id);save();render();}
+
+function renderMun(){
+  renderMunLimiti();
+  const el=document.getElementById('mun-list'),em=document.getElementById('mun-empty');
+  if(!DB.munizioni.length){el.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  el.innerHTML=DB.munizioni.map(m=>{
+    const max=parseInt(m.qta_max||500),q=parseInt(m.qta||0);
+    const pct=Math.min(100,Math.round(q/max*100));
+    const fc=pct<20?'danger':pct<40?'warn':'';
+    return`<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="cname">${esc(m.calibro)} <span class="badge" style="background:${m.categoria==='lunga'?'rgba(168,85,247,.12)':'rgba(59,130,246,.12)'};color:${m.categoria==='lunga'?'#a855f7':'#3b82f6'};font-size:10px;vertical-align:2px">${m.categoria==='lunga'?'lunga':'corta'}</span></div>
+          <div class="cmeta">${esc(m.marca||'—')}${m.modello?' '+esc(m.modello):''}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:28px;font-weight:800;letter-spacing:-1px;color:${pct<20?'var(--red)':pct<40?'var(--amber)':'var(--txt)'}">${q}</span>
+          <button class="btn btn-sm" onclick="editMun('${m.id}')"><i class="ti ti-edit" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="pbar"><div class="pfill ${fc}" style="width:${pct}%"></div></div>
+      <div style="font-size:11px;color:var(--txt2);margin-top:5px;display:flex;justify-content:space-between"><span>${pct}% della scorta</span><span>max ${max}</span></div>
+      ${(m.dataAcquisto||m.armeria||m.ricevuta)?`<div class="div" style="margin:.6rem 0"></div><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        ${m.dataAcquisto?`<span style="font-size:11px;color:var(--txt2)"><i class="ti ti-calendar" style="vertical-align:-2px" aria-hidden="true"></i> ${fmt(m.dataAcquisto)}</span>`:''}
+        ${m.armeria?`<span style="font-size:11px;color:var(--txt2)"><i class="ti ti-building-store" style="vertical-align:-2px" aria-hidden="true"></i> ${esc(m.armeria)}</span>`:''}
+        ${m.ricevuta?`<button class="btn btn-sm" style="margin-left:auto" onclick="viewMunReceipt('${m.id}')"><i class="ti ti-receipt" aria-hidden="true"></i> Ricevuta</button>`:''}
+      </div>`:''}
+    </div>`;
+  }).join('');
+}
+function openAddMun(id){
+  const m=id?DB.munizioni.find(x=>x.id===id):{};const edit=!!id;
+  munRicevutaBuffer=m.ricevuta||null;
+  munRicevutaMime=m.ricevutaMime||null;
+  openModal(`<div class="modal-title">${edit?'Modifica munizioni':'Nuove munizioni'}</div>
+    <div class="field"><label>Calibro</label><input id="f-mcal" value="${esc(m.calibro||'')}" placeholder="es. 9x21"></div>
+    <div class="field"><label>Categoria arma</label><select id="f-mcat"><option value="corta" ${(!m.categoria||m.categoria==='corta')?'selected':''}>Arma corta (pistola/revolver)</option><option value="lunga" ${m.categoria==='lunga'?'selected':''}>Arma lunga (fucile/carabina)</option></select></div>
+    <div class="field"><label>Marca</label><input id="f-mmarca" value="${esc(m.marca||'')}" placeholder="es. Fiocchi"></div>
+    <div class="field"><label>Modello</label><input id="f-mmod" value="${esc(m.modello||'')}" placeholder="es. Field Dynamics FMJ"></div>
+    <div class="field"><label>Quantità attuale</label><input type="number" id="f-mqta" value="${m.qta||0}" min="0"></div>
+    <div class="field"><label>Scorta massima</label><input type="number" id="f-mmax" value="${m.qta_max||500}" min="1"></div>
+    <div class="field"><label>Data acquisto</label><input type="date" id="f-mdata" value="${m.dataAcquisto||''}"></div>
+    <div class="field"><label>Armeria di acquisto</label><input id="f-marmeria" value="${esc(m.armeria||'')}" placeholder="es. Armeria Rossi"></div>
+    <div class="field"><label>Ricevuta di acquisto (opzionale)</label>
+      <div id="mun-ricevuta-area"></div>
+      <div class="cam-btns">
+        <button class="btn" type="button" style="justify-content:center" onclick="triggerMunCamera()"><i class="ti ti-camera" aria-hidden="true"></i> Scatta foto</button>
+        <button class="btn" type="button" style="justify-content:center" onclick="triggerMunFile()"><i class="ti ti-upload" aria-hidden="true"></i> Carica file</button>
+      </div>
+      <p style="font-size:11px;color:var(--txt3)">Formati: JPEG, PNG, PDF</p>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:.5rem">
+      ${edit?`<button class="btn btn-red" onclick="delMun('${id}')"><i class="ti ti-trash"></i></button>`:''}
+      <button class="btn btn-gold" style="flex:1;justify-content:center" onclick="saveMun(${edit?`'${id}'`:'null'})">Salva</button>
+    </div>`);
+  renderMunRicevutaPreview();
+}
+let munRicevutaBuffer=null, munRicevutaMime=null;
+function renderMunRicevutaPreview(){
+  const area=document.getElementById('mun-ricevuta-area');
+  if(!area)return;
+  if(!munRicevutaBuffer){area.innerHTML='';return;}
+  const isPdf=(munRicevutaMime||'').includes('pdf');
+  area.innerHTML=`<div class="doc-item" style="border-bottom:none;padding-top:0">
+    <div class="doc-thumb">${isPdf?`<i class="ti ti-file-type-pdf" aria-hidden="true"></i>`:`<img src="${munRicevutaBuffer}" alt="Ricevuta">`}</div>
+    <div class="doc-info"><div class="doc-name">${isPdf?'Ricevuta PDF':'Ricevuta foto'}</div><div class="doc-meta">Caricata, pronta a salvare</div></div>
+    <button class="btn btn-sm btn-red" type="button" onclick="munRicevutaBuffer=null;munRicevutaMime=null;renderMunRicevutaPreview()"><i class="ti ti-trash" aria-hidden="true"></i></button>
+  </div>`;
+}
+function triggerMunCamera(){document.getElementById('mun-camera-input').click();}
+function triggerMunFile(){document.getElementById('mun-file-input').click();}
+function handleMunRicevuta(file){
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{munRicevutaBuffer=e.target.result;munRicevutaMime=file.type;renderMunRicevutaPreview();};
+  reader.readAsDataURL(file);
+}
+function viewMunReceipt(id){
+  const m=DB.munizioni.find(x=>x.id===id);if(!m||!m.ricevuta)return;
+  const isPdf=(m.ricevutaMime||'').includes('pdf');
+  if(isPdf){
+    const win=window.open();
+    if(win){win.document.write(`<title>Ricevuta</title><iframe src="${m.ricevuta}" style="width:100%;height:100vh;border:none"></iframe>`);}
+    else{openModal(`<div class="modal-title">Ricevuta</div><a href="${m.ricevuta}" download="ricevuta.pdf" class="btn btn-gold" style="width:100%;justify-content:center"><i class="ti ti-download"></i> Apri / Scarica PDF</a>`);}
+    return;
+  }
+  openModal(`<div class="modal-title">Ricevuta</div><img src="${m.ricevuta}" style="width:100%;border-radius:10px;max-height:65vh;object-fit:contain" alt="Ricevuta">`);
+}
+function editMun(id){openAddMun(id);}
+function saveMun(id){
+  const obj={
+    id:id||Date.now().toString(),
+    calibro:document.getElementById('f-mcal').value.trim(),
+    categoria:document.getElementById('f-mcat').value,
+    marca:document.getElementById('f-mmarca').value,
+    modello:document.getElementById('f-mmod').value,
+    qta:parseInt(document.getElementById('f-mqta').value)||0,
+    qta_max:parseInt(document.getElementById('f-mmax').value)||500,
+    dataAcquisto:document.getElementById('f-mdata').value,
+    armeria:document.getElementById('f-marmeria').value,
+    ricevuta:munRicevutaBuffer,
+    ricevutaMime:munRicevutaMime
+  };
+  if(!obj.calibro)return;
+
+  // Verifica superamento limite di denuncia per la categoria
+  const lim=DB.limitiMun||{corta:0,lunga:0};
+  const tetto=obj.categoria==='lunga'?(lim.lunga||0):(lim.corta||0);
+  const altreStesseCategoria=DB.munizioni.filter(m=>m.id!==obj.id&&(m.categoria||'corta')===obj.categoria).reduce((s,m)=>s+parseInt(m.qta||0),0);
+  const nuovoTotale=altreStesseCategoria+obj.qta;
+  if(tetto>0&&nuovoTotale>tetto){
+    if(!confirm(`Attenzione: con questa quantità supereresti il limite dichiarato in denuncia per arma ${obj.categoria==='lunga'?'lunga':'corta'} (${nuovoTotale}/${tetto}).\n\nSalvare comunque?`))return;
+  }
+
+  if(id){const i=DB.munizioni.findIndex(m=>m.id===id);if(i>-1)DB.munizioni[i]=obj;}else DB.munizioni.push(obj);
+  munRicevutaBuffer=null;munRicevutaMime=null;
+  save();closeModalDirect();render();
+}
+function delMun(id){if(!confirm('Eliminare?'))return;DB.munizioni=DB.munizioni.filter(m=>m.id!==id);save();closeModalDirect();render();}
+
+// SESSIONI
+// ── SESSIONI: helper per ottenere le righe arma+colpi (compatibile con vecchio formato) ──
+function sessRighe(s){
+  if(s.righe&&s.righe.length)return s.righe;
+  if(s.arma_id)return[{arma_id:s.arma_id,colpi:s.colpi||0}]; // retrocompatibilità sessioni vecchie
+  return[];
+}
+function sessTotColpi(s){return sessRighe(s).reduce((t,r)=>t+parseInt(r.colpi||0),0);}
+
+function renderSess(){
+  const el=document.getElementById('sess-list'),em=document.getElementById('sess-empty');
+  if(!DB.sessioni.length){el.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  el.innerHTML=DB.sessioni.slice().sort((a,b)=>b.data.localeCompare(a.data)).map(s=>{
+    const righe=sessRighe(s);
+    const armiNomi=righe.map(r=>{const a=DB.armi.find(x=>x.id===r.arma_id);return a?esc(a.nome):'—';});
+    const totColpi=sessTotColpi(s);
+    return`<div class="card" style="cursor:pointer" onclick="openSessioneDetail('${s.id}')">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div style="flex:1;min-width:0">
+          <div class="cname">${esc(s.luogo)||'Sessione'}</div>
+          <div class="cmeta">${fmt(s.data)} · ${armiNomi.length>1?armiNomi.length+' armi':armiNomi[0]||'—'}</div>
+          <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+            ${righe.map((r,idx)=>{const a=DB.armi.find(x=>x.id===r.arma_id);return`<span class="sess-pill">${a?esc(a.nome):'—'}: ${r.colpi||0}</span>`;}).join('')}
+          </div>
+          <div style="margin-top:6px;font-size:12px;color:var(--gold);font-weight:600">Totale: ${totColpi} colpi</div>
+          ${s.note?`<div style="margin-top:4px;font-size:12px;color:var(--txt2)">${esc(s.note)}</div>`:''}
+        </div>
+        <button class="btn btn-sm btn-red" onclick="event.stopPropagation();delSess('${s.id}')"><i class="ti ti-trash" aria-hidden="true"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── DETTAGLIO SESSIONE (pagina cliccando sulla card) ──────────
+let curSessioneDetailId=null;
+function openSessioneDetail(id){
+  curSessioneDetailId=id;
+  goPage('sessione-detail',null);
+  renderSessioneDetail();
+}
+function renderSessioneDetail(){
+  const s=DB.sessioni.find(x=>x.id===curSessioneDetailId);
+  if(!s){goPage('sessioni',document.querySelector(`.nb[onclick*="'sessioni'"]`));return;}
+  const righe=sessRighe(s);
+  const totColpi=sessTotColpi(s);
+  document.getElementById('sessione-detail-content').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem">
+      <div>
+        <div style="font-size:21px;font-weight:800;letter-spacing:-.4px">${esc(s.luogo)||'Sessione'}</div>
+        <div class="cmeta" style="margin-top:4px">${fmt(s.data)}</div>
+      </div>
+      <button class="btn btn-sm" onclick="openAddSess('${s.id}')"><i class="ti ti-edit" aria-hidden="true"></i> Modifica</button>
+    </div>
+    <div class="stat-grid" style="margin:1rem 0">
+      <div class="stat" style="cursor:default">
+        <i class="ti ti-target stat-icon" style="color:#c9a84c" aria-hidden="true"></i>
+        <div class="stat-val">${totColpi}</div>
+        <div class="stat-lbl">Colpi totali sparati</div>
+        <div class="stat-accent" style="background:var(--gold)"></div>
+      </div>
+      <div class="stat" style="cursor:default">
+        <i class="ti ti-gun stat-icon" style="color:#3b82f6" aria-hidden="true"></i>
+        <div class="stat-val">${righe.length}</div>
+        <div class="stat-lbl">${righe.length===1?'Arma usata':'Armi usate'}</div>
+        <div class="stat-accent" style="background:var(--blue)"></div>
+      </div>
+    </div>
+    <div class="sec">Dettaglio per arma</div>
+    <div class="card">
+      ${righe.map((r,idx)=>{
+        const a=DB.armi.find(x=>x.id===r.arma_id);
+        return`<div class="detail-row" style="${idx<righe.length-1?'':'border-bottom:none'}"><span class="lbl">${a?esc(a.nome):'Arma eliminata'}</span><span class="val">${r.colpi||0} colpi</span></div>`;
+      }).join('')}
+    </div>
+    ${s.note?`<div class="sec" style="margin-top:1.25rem">Note</div><div class="card"><div style="font-size:14px;color:var(--txt);line-height:1.6">${esc(s.note)}</div></div>`:''}
+  `;
+}
+
+let sessRigheBuffer=[];
+function openAddSess(id){
+  const s=id?DB.sessioni.find(x=>x.id===id):null;
+  const edit=!!s;
+  sessRigheBuffer=edit?sessRighe(s).map(r=>({...r})):(DB.armi.length?[{arma_id:DB.armi[0].id,colpi:0}]:[]);
+  const poligOpt=DB.poligoni.length?DB.poligoni.map(p=>`<option value="${esc(p.nome)}" ${s&&s.luogo===p.nome?'selected':''}>${esc(p.nome)}</option>`).join(''):'';
+  const luogoCorrente=s?s.luogo:'';
+  const isLuogoNelMenu=DB.poligoni.some(p=>p.nome===luogoCorrente);
+  openModal(`<div class="modal-title">${edit?'Modifica sessione':'Nuova sessione'}</div>
+    <div class="field"><label>Data</label><input type="date" id="f-sdata" value="${s?s.data:today()}"></div>
+    <div class="field"><label>Luogo / poligono</label>
+      <select id="f-sluogo-select" onchange="onLuogoSelectChange()">
+        ${poligOpt?poligOpt:'<option value="">— nessun poligono salvato —</option>'}
+        <option value="__altro__" ${edit&&!isLuogoNelMenu?'selected':''}>Altro (scrivi manualmente)...</option>
+      </select>
+      <input id="f-sluogo" value="${esc(luogoCorrente)}" placeholder="es. Poligono Milano" style="margin-top:8px;display:${(edit&&!isLuogoNelMenu)||!DB.poligoni.length?'block':'none'}">
+    </div>
+    <div class="field"><label>Armi e colpi sparati</label>
+      <div id="sess-righe-area"></div>
+      <button class="btn btn-sm" type="button" style="width:100%;justify-content:center;margin-top:6px" onclick="addSessRiga()"><i class="ti ti-plus" aria-hidden="true"></i> Aggiungi un'altra arma</button>
+    </div>
+    ${edit?'':'<div class="field"><label>Scala munizioni automaticamente?</label><select id="f-sscala"><option value="1">Sì, scala dallo stock</option><option value="0">No</option></select></div>'}
+    <div class="field"><label>Note</label><textarea id="f-snote2" placeholder="Opzionale">${esc(s?s.note||'':'')}</textarea></div>
+    <div style="display:flex;gap:8px;margin-top:.5rem">
+      ${edit?`<button class="btn btn-red" onclick="delSess('${id}')"><i class="ti ti-trash"></i></button>`:''}
+      <button class="btn btn-gold" style="flex:1;justify-content:center" onclick="saveSess(${edit?`'${id}'`:'null'})">${edit?'Salva modifiche':'Registra sessione'}</button>
+    </div>`);
+  if(!edit&&DB.poligoni.length){
+    document.getElementById('f-sluogo').value=document.getElementById('f-sluogo-select').value;
+  }
+  renderSessRighe();
+}
+function onLuogoSelectChange(){
+  const sel=document.getElementById('f-sluogo-select');
+  const txt=document.getElementById('f-sluogo');
+  if(sel.value==='__altro__'){
+    txt.style.display='block';
+    txt.value='';
+    txt.focus();
+  }else{
+    txt.style.display='none';
+    txt.value=sel.value;
+  }
+}
+function renderSessRighe(){
+  const area=document.getElementById('sess-righe-area');
+  if(!area)return;
+  if(!DB.armi.length){area.innerHTML='<p style="font-size:13px;color:var(--txt2)">Nessuna arma registrata. Aggiungine una prima.</p>';return;}
+  const armiOpt=a=>DB.armi.map(x=>`<option value="${x.id}" ${x.id===a?'selected':''}>${esc(x.nome)} (${esc(x.calibro)})</option>`).join('');
+  area.innerHTML=sessRigheBuffer.map((r,idx)=>`
+    <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center">
+      <select style="flex:1.4" onchange="updateSessRiga(${idx},'arma_id',this.value)">${armiOpt(r.arma_id)}</select>
+      <input type="number" min="0" value="${r.colpi||0}" placeholder="colpi" style="flex:.8;padding:10px" onchange="updateSessRiga(${idx},'colpi',this.value)">
+      ${sessRigheBuffer.length>1?`<button class="btn btn-sm btn-red" type="button" onclick="removeSessRiga(${idx})"><i class="ti ti-x" aria-hidden="true"></i></button>`:''}
+    </div>`).join('');
+}
+function addSessRiga(){
+  if(!DB.armi.length)return;
+  sessRigheBuffer.push({arma_id:DB.armi[0].id,colpi:0});
+  renderSessRighe();
+}
+function removeSessRiga(idx){sessRigheBuffer.splice(idx,1);renderSessRighe();}
+function updateSessRiga(idx,field,val){sessRigheBuffer[idx][field]=field==='colpi'?parseInt(val)||0:val;}
+
+function saveSess(id){
+  const luogo=document.getElementById('f-sluogo').value;
+  const righe=sessRigheBuffer.filter(r=>r.arma_id&&r.colpi>0);
+  if(!righe.length){alert('Inserisci almeno un\'arma con colpi sparati maggiori di zero.');return;}
+  if(!id){
+    // Solo in creazione si applica lo scaling automatico, per evitare doppi scarichi in fase di modifica
+    const scalaEl=document.getElementById('f-sscala');
+    if(scalaEl&&scalaEl.value==='1'){
+      righe.forEach(r=>{
+        const a=DB.armi.find(x=>x.id===r.arma_id);
+        if(a){const mi=DB.munizioni.findIndex(m=>m.calibro===a.calibro);if(mi>-1)DB.munizioni[mi].qta=Math.max(0,(parseInt(DB.munizioni[mi].qta)||0)-r.colpi);}
+      });
+    }
+    DB.sessioni.push({id:Date.now().toString(),data:document.getElementById('f-sdata').value,luogo,righe,note:document.getElementById('f-snote2').value});
+  }else{
+    const i=DB.sessioni.findIndex(x=>x.id===id);
+    if(i>-1){
+      DB.sessioni[i]={...DB.sessioni[i],data:document.getElementById('f-sdata').value,luogo,righe,note:document.getElementById('f-snote2').value};
+      delete DB.sessioni[i].arma_id; // ripulisce eventuali campi legacy ormai sostituiti da "righe"
+      delete DB.sessioni[i].colpi;
+    }
+  }
+  sessRigheBuffer=[];
+  save();closeModalDirect();
+  if(id&&curSessioneDetailId===id){renderSessioneDetail();render();}else{render();}
+}
+function delSess(id){
+  if(!confirm('Eliminare questa sessione?'))return;
+  DB.sessioni=DB.sessioni.filter(s=>s.id!==id);
+  save();
+  closeModalDirect();
+  if(curSessioneDetailId===id){
+    goPage('sessioni',document.querySelector(`.nb[onclick*="'sessioni'"]`));
+  }else{
+    render();
+  }
+}
+
+// DOCUMENTI — vista aggregata di sola navigazione (raccoglie foto/scansioni già presenti altrove)
+function collectAllDocs(){
+  const items=[];
+  DB.armi.forEach(a=>{
+    (a.foto||[]).forEach((f,idx)=>{
+      items.push({
+        src:f,
+        mime:'image/*',
+        titolo:a.nome||'Arma',
+        sotto:`${a.marca||''} ${a.calibro?'· '+a.calibro:''}`.trim(),
+        origine:'Arma',
+        origineIcon:'ti-gun',
+        origineColor:'#c9a84c',
+        searchText:[a.nome,a.marca,a.modello,a.calibro,a.tipo].filter(Boolean).join(' ').toLowerCase(),
+        onClick:`openArmaDetail('${a.id}')`
+      });
+    });
+  });
+  DB.munizioni.forEach(m=>{
+    if(m.ricevuta){
+      items.push({
+        src:m.ricevuta,
+        mime:m.ricevutaMime||'',
+        titolo:`Ricevuta ${m.calibro||''}`,
+        sotto:`${m.marca||''} ${m.armeria?'· '+m.armeria:''}`.trim(),
+        origine:'Munizioni',
+        origineIcon:'ti-circles',
+        origineColor:'#3b82f6',
+        searchText:[m.calibro,m.marca,m.modello,m.armeria].filter(Boolean).join(' ').toLowerCase(),
+        onClick:`goPageByName('munizioni')`
+      });
+    }
+  });
+  return items;
+}
+function renderDocsGallery(){
+  const el=document.getElementById('docs-gallery'),em=document.getElementById('docs-empty');
+  const q=(document.getElementById('docs-search')?.value||'').trim().toLowerCase();
+  let items=collectAllDocs();
+  if(q)items=items.filter(it=>it.searchText.includes(q));
+  if(!items.length){el.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  el.innerHTML=items.map((it,idx)=>{
+    const isPdf=(it.mime||'').includes('pdf');
+    return`<div class="doc-item" style="cursor:pointer" onclick="viewAggregatedDoc(${idx})">
+      <div class="doc-thumb">${isPdf?`<i class="ti ti-file-type-pdf" aria-hidden="true"></i>`:`<img src="${it.src}" alt="${esc(it.titolo)}">`}</div>
+      <div class="doc-info">
+        <div class="doc-name">${esc(it.titolo)}</div>
+        <div class="doc-meta"><i class="ti ${it.origineIcon}" style="color:${it.origineColor};vertical-align:-2px" aria-hidden="true"></i> ${it.origine}${it.sotto?' · '+esc(it.sotto):''}</div>
+      </div>
+      <i class="ti ti-chevron-right" style="color:var(--txt3);font-size:18px" aria-hidden="true"></i>
+    </div>`;
+  }).join('');
+  window._docsGalleryItems=items;
+}
+function viewAggregatedDoc(idx){
+  const it=(window._docsGalleryItems||[])[idx];
+  if(!it)return;
+  const isPdf=(it.mime||'').includes('pdf');
+  if(isPdf){
+    const win=window.open();
+    if(win){win.document.write(`<title>${esc(it.titolo)}</title><iframe src="${it.src}" style="width:100%;height:100vh;border:none"></iframe>`);}
+    else{openModal(`<div class="modal-title">${esc(it.titolo)}</div><a href="${it.src}" download class="btn btn-gold" style="width:100%;justify-content:center"><i class="ti ti-download"></i> Apri / Scarica PDF</a>`);}
+    return;
+  }
+  openModal(`<div class="modal-title">${esc(it.titolo)}</div>
+    <img src="${it.src}" style="width:100%;border-radius:10px;max-height:55vh;object-fit:contain;margin-bottom:1rem" alt="${esc(it.titolo)}">
+    <p style="font-size:12px;color:var(--txt2);margin-bottom:1rem"><i class="ti ${it.origineIcon}" style="color:${it.origineColor}" aria-hidden="true"></i> Da: ${it.origine}${it.sotto?' · '+esc(it.sotto):''}</p>
+    <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="closeModalDirect();${it.onClick}"><i class="ti ti-arrow-right" aria-hidden="true"></i> Vai alla sezione</button>`);
+}
+
+// USATO
+function renderUsato(){
+  const el=document.getElementById('usato-list'),em=document.getElementById('usato-empty');
+  if(!DB.usato.length){el.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  el.innerHTML=DB.usato.map(u=>`
+    <div class="ann-card">
+      <div class="ann-img">${u.img?`<img src="${esc(u.img)}" alt="Annuncio">`:'<i class="ti ti-tag" aria-hidden="true"></i>'}</div>
+      <div class="ann-body">
+        <div class="ann-title">${esc(u.titolo||'Annuncio')}</div>
+        ${u.prezzo?`<div class="ann-price">${esc(u.prezzo)}</div>`:''}
+        <div class="ann-meta">${esc(u.url)}</div>
+        ${u.note?`<div style="font-size:12px;color:var(--txt2);margin-bottom:8px">${esc(u.note)}</div>`:''}
+        <div class="ann-actions">
+          <button class="btn btn-sm btn-gold" onclick="openLink('${esc(u.url)}')"><i class="ti ti-external-link" aria-hidden="true"></i> Apri</button>
+          <button class="btn btn-sm" onclick="editUsato('${u.id}')"><i class="ti ti-edit" aria-hidden="true"></i></button>
+          <button class="btn btn-sm btn-red" onclick="delUsato('${u.id}')"><i class="ti ti-trash" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+let previewData={};
+function openAddUsato(){
+  previewData={};
+  openModal(`<div class="modal-title">Salva annuncio</div>
+    <div class="field"><label>URL annuncio</label><input id="f-uurl" placeholder="https://www.subito.it/..." type="url" inputmode="url"></div>
+    <div class="field"><label>Note personali</label><input id="f-unote" placeholder="es. Ottimo stato, tratto bene"></div>
+    <div id="usato-preview-area"></div>
+    <div style="display:flex;gap:8px;margin-top:.25rem">
+      <button class="btn" style="flex:1;justify-content:center" onclick="fetchPreview()"><i class="ti ti-sparkles" aria-hidden="true"></i> Analizza link</button>
+      <button class="btn btn-gold" style="flex:1;justify-content:center" onclick="saveUsato(null)"><i class="ti ti-device-floppy" aria-hidden="true"></i> Salva</button>
+    </div>`);
+}
+async function fetchPreview(){
+  const url=(document.getElementById('f-uurl').value||'').trim();
+  if(!url)return;
+  const area=document.getElementById('usato-preview-area');
+  area.innerHTML=`<div class="loading-row"><div class="spinner"></div> Analizzo con AI...</div>`;
+  previewData={};
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:500,messages:[{role:'user',content:`Analizza questo URL annuncio arma/accessorio usato. Rispondi SOLO con JSON valido senza backtick: {"titolo":"...","prezzo":"€ X.XXX o null","luogo":"... o null","descrizione_breve":"max 80 char"}\nURL: ${url}`}]})});
+    const data=await resp.json();
+    const txt=(data.content||[]).map(c=>c.text||'').join('').replace(/```json|```/g,'').trim();
+    let p={};try{p=JSON.parse(txt);}catch(e){p={titolo:url.slice(0,60),prezzo:null};}
+    previewData=p;
+    area.innerHTML=`<div class="card" style="border-left:3px solid var(--gold);margin-bottom:.75rem">
+      <div class="cname" style="font-size:14px">${esc(p.titolo||'Annuncio')}</div>
+      ${p.prezzo&&p.prezzo!=='null'?`<div style="font-size:18px;font-weight:800;color:var(--gold);margin:4px 0">${esc(p.prezzo)}</div>`:''}
+      ${p.luogo&&p.luogo!=='null'?`<div class="cmeta"><i class="ti ti-map-pin" aria-hidden="true"></i> ${esc(p.luogo)}</div>`:''}
+      ${p.descrizione_breve?`<div class="cmeta" style="margin-top:4px">${esc(p.descrizione_breve)}</div>`:''}
+      <div style="font-size:11px;color:var(--gold);margin-top:6px;font-weight:600">✓ Anteprima AI</div>
+    </div>`;
+  }catch(err){
+    area.innerHTML=`<p style="font-size:12px;color:var(--txt2);margin-bottom:.75rem;padding:.5rem;background:var(--amber-bg);border-radius:8px;border:1px solid rgba(245,158,11,.2)">⚠ Anteprima non disponibile — verrà salvato il solo URL.</p>`;
+  }
+}
+function saveUsato(id){
+  const url=(document.getElementById('f-uurl')?.value||'').trim();if(!url)return;
+  const titolo=previewData.titolo&&previewData.titolo!=='null'?previewData.titolo:url.replace(/https?:\/\//,'').slice(0,60);
+  const prezzo=previewData.prezzo&&previewData.prezzo!=='null'?previewData.prezzo:null;
+  const obj={id:id||Date.now().toString(),url,titolo,prezzo,img:null,note:document.getElementById('f-unote')?.value||'',saved:today()};
+  if(id){const i=DB.usato.findIndex(u=>u.id===id);if(i>-1)DB.usato[i]=obj;}else DB.usato.push(obj);
+  previewData={};save();closeModalDirect();render();
+}
+function editUsato(id){
+  const u=DB.usato.find(x=>x.id===id);if(!u)return;
+  previewData={titolo:u.titolo,prezzo:u.prezzo};
+  openModal(`<div class="modal-title">Modifica annuncio</div>
+    <div class="field"><label>URL</label><input id="f-uurl" value="${esc(u.url)}" type="url"></div>
+    <div class="field"><label>Titolo</label><input id="f-utitolo" value="${esc(u.titolo||'')}"></div>
+    <div class="field"><label>Prezzo</label><input id="f-uprezzo" value="${esc(u.prezzo||'')}"></div>
+    <div class="field"><label>Note</label><input id="f-unote" value="${esc(u.note||'')}"></div>
+    <div id="usato-preview-area"></div>
+    <div style="display:flex;gap:8px;margin-top:.5rem">
+      <button class="btn btn-red" onclick="delUsato('${id}')"><i class="ti ti-trash"></i></button>
+      <button class="btn btn-gold" style="flex:1;justify-content:center" onclick="saveUsatoEdit('${id}')">Salva modifiche</button>
+    </div>`);
+}
+function saveUsatoEdit(id){
+  const i=DB.usato.findIndex(u=>u.id===id);if(i<0)return;
+  DB.usato[i]={...DB.usato[i],url:document.getElementById('f-uurl').value,titolo:document.getElementById('f-utitolo').value||DB.usato[i].titolo,prezzo:document.getElementById('f-uprezzo').value||null,note:document.getElementById('f-unote').value};
+  save();closeModalDirect();render();
+}
+function delUsato(id){if(!confirm('Eliminare?'))return;DB.usato=DB.usato.filter(u=>u.id!==id);save();closeModalDirect();render();}
+function openLink(url){try{window.open(url,'_blank');}catch(e){alert('Impossibile aprire: '+url);}}
+
+// POLIGONI
+function renderPoligoni(){
+  const el=document.getElementById('poligoni-list'),em=document.getElementById('poligoni-empty');
+  if(!DB.poligoni.length){el.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  el.innerHTML=DB.poligoni.map(p=>`
+    <div class="card">
+      <div class="card-row">
+        <div class="ci" style="background:rgba(239,68,68,.12)"><i class="ti ti-map-pin" style="color:#ef4444" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0">
+          <div class="cname">${esc(p.nome)}</div>
+          <div class="cmeta">${esc(p.indirizzo)||'Indirizzo non inserito'}</div>
+        </div>
+        <button class="btn btn-sm" onclick="openAddPoligono('${p.id}')"><i class="ti ti-edit" aria-hidden="true"></i></button>
+      </div>
+      <div class="div" style="margin:.75rem 0"></div>
+      <div style="display:flex;flex-direction:column;gap:7px;font-size:13px">
+        ${p.orari?`<div style="display:flex;gap:8px;align-items:flex-start"><i class="ti ti-clock" style="color:var(--txt2);font-size:16px;margin-top:1px" aria-hidden="true"></i><span>${esc(p.orari)}</span></div>`:''}
+        ${p.discipline?`<div style="display:flex;gap:8px;align-items:flex-start"><i class="ti ti-target" style="color:var(--txt2);font-size:16px;margin-top:1px" aria-hidden="true"></i><span>${esc(p.discipline)}</span></div>`:''}
+        ${p.telefono?`<div style="display:flex;gap:8px;align-items:center"><i class="ti ti-phone" style="color:var(--txt2);font-size:16px" aria-hidden="true"></i><a href="tel:${esc(p.telefono)}" style="color:var(--txt);text-decoration:none">${esc(p.telefono)}</a></div>`:''}
+        ${p.email?`<div style="display:flex;gap:8px;align-items:center"><i class="ti ti-mail" style="color:var(--txt2);font-size:16px" aria-hidden="true"></i><a href="mailto:${esc(p.email)}" style="color:var(--txt);text-decoration:none">${esc(p.email)}</a></div>`:''}
+      </div>
+      ${p.note?`<div style="font-size:12px;color:var(--txt2);margin-top:.6rem">${esc(p.note)}</div>`:''}
+      <div style="display:flex;gap:8px;margin-top:.85rem">
+        ${p.sito?`<button class="btn btn-sm btn-gold" onclick="openLink('${esc(p.sito)}')"><i class="ti ti-world" aria-hidden="true"></i> Sito</button>`:''}
+        ${p.telefono?`<button class="btn btn-sm" onclick="openLink('tel:${esc(p.telefono)}')"><i class="ti ti-phone" aria-hidden="true"></i> Chiama</button>`:''}
+        <button class="btn btn-sm btn-red" onclick="delPoligono('${p.id}')"><i class="ti ti-trash" aria-hidden="true"></i></button>
+      </div>
+    </div>`).join('');
+}
+function openAddPoligono(id){
+  const p=id?DB.poligoni.find(x=>x.id===id):{};
+  const edit=!!id;
+  openModal(`<div class="modal-title">${edit?'Modifica poligono':'Nuovo poligono'}</div>
+    <div class="field"><label>Nome poligono</label><input id="f-pnome" value="${esc(p.nome||'')}" placeholder="es. Tiro a Segno Milano"></div>
+    <div class="field"><label>Indirizzo</label><input id="f-pind" value="${esc(p.indirizzo||'')}" placeholder="Via, città"></div>
+    <div class="field"><label>Orari di apertura</label><textarea id="f-porari" placeholder="es. Lun-Ven 14-20, Sab-Dom 9-13 / 14-19">${esc(p.orari||'')}</textarea></div>
+    <div class="field"><label>Cosa si può usare</label><textarea id="f-pdisc" placeholder="es. Pistola, carabina, fucile - calibri ammessi, distanze">${esc(p.discipline||'')}</textarea></div>
+    <div class="field"><label>Telefono</label><input id="f-ptel" type="tel" value="${esc(p.telefono||'')}" placeholder="es. 02 1234567"></div>
+    <div class="field"><label>Email</label><input id="f-pemail" type="email" value="${esc(p.email||'')}" placeholder="info@poligono.it"></div>
+    <div class="field"><label>Sito web</label><input id="f-psito" type="url" value="${esc(p.sito||'')}" placeholder="https://..."></div>
+    <div class="field"><label>Note</label><textarea id="f-pnote" placeholder="Opzionale">${esc(p.note||'')}</textarea></div>
+    <div style="display:flex;gap:8px;margin-top:.5rem">
+      ${edit?`<button class="btn btn-red" onclick="delPoligono('${id}')"><i class="ti ti-trash"></i></button>`:''}
+      <button class="btn btn-gold" style="flex:1;justify-content:center" onclick="savePoligono(${edit?`'${id}'`:'null'})">Salva</button>
+    </div>`);
+}
+function savePoligono(id){
+  const obj={
+    id:id||Date.now().toString(),
+    nome:document.getElementById('f-pnome').value.trim(),
+    indirizzo:document.getElementById('f-pind').value,
+    orari:document.getElementById('f-porari').value,
+    discipline:document.getElementById('f-pdisc').value,
+    telefono:document.getElementById('f-ptel').value,
+    email:document.getElementById('f-pemail').value,
+    sito:document.getElementById('f-psito').value,
+    note:document.getElementById('f-pnote').value
+  };
+  if(!obj.nome)return;
+  if(id){const i=DB.poligoni.findIndex(p=>p.id===id);if(i>-1)DB.poligoni[i]=obj;}else DB.poligoni.push(obj);
+  save();closeModalDirect();render();
+}
+function delPoligono(id){if(!confirm('Eliminare questo poligono?'))return;DB.poligoni=DB.poligoni.filter(p=>p.id!==id);save();closeModalDirect();render();}
+
+render();
+renderDocsGallery();
+applyAllPageBgs();
+
+// ── Registrazione Service Worker ──────────────────────────────
+// Si attiva solo se l'app gira su un dominio reale (non nelle anteprime sandbox di Claude),
+// dove sw.js è effettivamente presente accanto a index.html.
+if ('serviceWorker' in navigator && !location.hostname.includes('claudeusercontent.com')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('SW registrato:', reg.scope))
+      .catch(() => {}); // silenzioso: nessun service worker = l'app funziona comunque online
+  });
+}
+</script>
+</body>
+</html>
